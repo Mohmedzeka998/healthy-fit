@@ -1,0 +1,64 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+
+    // Flutter Gradle Plugin
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+
+    namespace = "com.example.healthy_fit"
+
+    compileSdk = flutter.compileSdkVersion
+
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+
+        jvmTarget = "17"
+    }
+
+    defaultConfig {
+
+        applicationId = "com.example.healthy_fit"
+
+        minSdkVersion = flutter.minSdkVersion
+
+        targetSdk = flutter.targetSdkVersion
+
+        versionCode = flutter.versionCode
+
+        versionName = flutter.versionName
+    }
+
+    buildTypes {
+
+        release {
+
+            minifyEnabled false
+
+            shrinkResources false
+
+            signingConfig = signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+}
+
+flutter {
+
+    source = "../.."
+}
